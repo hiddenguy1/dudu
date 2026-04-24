@@ -1,0 +1,135 @@
+/* ============================================================
+ * Dudu 角色样式 v3 — 单动画 per state，零 transform 冲突
+ *
+ * 关键设计：
+ *   - 每个 state 只有一个 animation 作用在 img 上
+ *   - 所有 @keyframes 的 0% / 100% 都显式写 transform（否则会 jitter）
+ *   - 朝向翻转通过 wrap 的 scaleX(-1) 完成
+ *   - CSS 只控角色自身的"活感"，window 位置完全由 useWander 控制
+ * ============================================================ */
+
+.dudu-char-wrap {
+  position: relative;
+  display: inline-block;
+  pointer-events: none;
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: translateZ(0); /* 强制独立合成层 */
+}
+
+/* 朝向翻转 */
+.dudu-char-wrap[data-facing='left'] {
+  transform: scaleX(-1) translateZ(0);
+}
+
+/* ===== 预加载层（不可见） ===== */
+.dudu-char-preload {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.dudu-char-preload img {
+  width: 1px;
+  height: 1px;
+}
+
+/* ===== 主图：默认隐藏，is-active 时渐显 ===== */
+.dudu-char-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+  opacity: 0;
+  /* 切换极快（避免双图同时可见产生叠影抖动） */
+  transition: opacity 0.08s linear;
+  transform-origin: 50% 95%;
+  will-change: transform, opacity;
+  /* 默认不带任何 transform 动画，避免全局抖动 */
+  transform: scale(1, 1);
+}
+
+.dudu-char-img.is-active {
+  opacity: 1;
+}
+
+/* ============================================================
+ * 各 state 的"活感"动画 —— 一种 state 只激活一条 animation
+ * ============================================================ */
+
+/* idle：缓慢呼吸（唯一动画） */
+.dudu-char-wrap[data-state='idle'] .dudu-char-img--idle.is-active {
+  animation: dudu-breath 3.6s ease-in-out infinite;
+}
+@keyframes dudu-breath {
+  0%   { transform: scale(1, 1); }
+  50%  { transform: scale(0.992, 1.012); }
+  100% { transform: scale(1, 1); }
+}
+
+/* walk：上下弹 + 倾斜（模拟脚步节奏） */
+.dudu-char-wrap[data-state='walk'] .dudu-char-img--walk.is-active {
+  animation: dudu-walk-bob 0.52s ease-in-out infinite;
+}
+@keyframes dudu-walk-bob {
+  0%   { transform: translateY(0) rotate(-1.5deg); }
+  50%  { transform: translateY(-3px) rotate(1.5deg); }
+  100% { transform: translateY(0) rotate(-1.5deg); }
+}
+
+/* happy：开心跳跃 */
+.dudu-char-wrap[data-state='happy'] .dudu-char-img--happy.is-active {
+  animation: dudu-happy-bounce 0.65s ease-in-out infinite;
+}
+@keyframes dudu-happy-bounce {
+  0%   { transform: translateY(0) rotate(-2deg); }
+  50%  { transform: translateY(-10px) rotate(2deg); }
+  100% { transform: translateY(0) rotate(-2deg); }
+}
+
+/* thinking：缓慢摇头 */
+.dudu-char-wrap[data-state='thinking'] .dudu-char-img--thinking.is-active {
+  animation: dudu-think-tilt 2.4s ease-in-out infinite;
+}
+@keyframes dudu-think-tilt {
+  0%   { transform: rotate(-2.5deg); }
+  50%  { transform: rotate(2.5deg); }
+  100% { transform: rotate(-2.5deg); }
+}
+
+/* speaking：节奏点头 */
+.dudu-char-wrap[data-state='speaking'] .dudu-char-img--speaking.is-active {
+  animation: dudu-speak-nod 0.7s ease-in-out infinite;
+}
+@keyframes dudu-speak-nod {
+  0%   { transform: translateY(0) scale(1, 1); }
+  50%  { transform: translateY(-2px) scale(1.005, 0.995); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+/* sleepy：深呼吸 */
+.dudu-char-wrap[data-state='sleepy'] .dudu-char-img--sleepy.is-active {
+  animation: dudu-sleep-breath 4.8s ease-in-out infinite;
+}
+@keyframes dudu-sleep-breath {
+  0%   { transform: scale(1, 1); }
+  50%  { transform: scale(0.975, 1.03); }
+  100% { transform: scale(1, 1); }
+}
+
+/* confused：头部轻微抖动 */
+.dudu-char-wrap[data-state='confused'] .dudu-char-img--confused.is-active {
+  animation: dudu-confused-shake 0.4s ease-in-out infinite;
+}
+@keyframes dudu-confused-shake {
+  0%   { transform: rotate(-4deg); }
+  50%  { transform: rotate(4deg); }
+  100% { transform: rotate(-4deg); }
+}

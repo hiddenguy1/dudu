@@ -1,0 +1,34 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Node
+node_modules/
+dist/
+
+# Rust / Tauri
+target/
+src-tauri/target/
+
+# Python (agent 子目录有自己的 .gitignore)
+__pycache__/
+*.py[oc]
+*.egg-info
+
+# Virtual environments
+.venv
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Environment / Secrets
+.env
+.env.local
+*.key
+
+# Build artifacts
+*.dmg
+*.app

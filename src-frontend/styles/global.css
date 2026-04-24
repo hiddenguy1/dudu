@@ -1,0 +1,115 @@
+/* ===== Dudu 桌面宠物 - 全局样式 ===== */
+
+/* 透明背景 & 无滚动条 */
+html, body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  position: relative;
+}
+
+/* 隐藏滚动条 */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* ===== 气泡基础样式 ===== */
+.dudu-bubble {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 12px 16px;
+  max-width: 280px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #333;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(10px);
+  word-break: break-word;
+}
+
+.dudu-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid rgba(255, 255, 255, 0.95);
+}
+
+/* ===== 输入框样式 ===== */
+.dudu-input {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 8px 16px;
+  font-size: 14px;
+  border: 2px solid #e0e0e0;
+  outline: none;
+  width: 240px;
+  transition: border-color 0.2s;
+  backdrop-filter: blur(10px);
+}
+
+.dudu-input:focus {
+  border-color: #7c6ff7;
+}
+
+/* ===== 动画 Keyframes ===== */
+@keyframes dudu-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes dudu-fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dudu-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+@keyframes dudu-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes dudu-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ===== 宠物状态动画 class ===== */
+.dudu-pet--happy { animation: dudu-bounce 0.5s ease 2; }
+.dudu-pet--confused { animation: dudu-shake 0.4s ease 2; }
+.dudu-pet--thinking { animation: dudu-pulse 1.5s ease-in-out infinite; }
+.dudu-pet--speaking { animation: dudu-float 2s ease-in-out infinite; }
+.dudu-pet--sleepy { opacity: 0.7; transition: opacity 0.5s; }
+
+/* 气泡出现动画 */
+.dudu-bubble--enter {
+  animation: dudu-fadeIn 0.3s ease forwards;
+}

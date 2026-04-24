@@ -1,0 +1,338 @@
+/* ===== Dudu 桌面宠物 - 全局样式 ===== */
+
+/* 透明背景 & 无滚动条 */
+html, body {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  font-family: 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  background: transparent;
+  position: relative;
+}
+
+/* 隐藏滚动条 */
+::-webkit-scrollbar {
+  display: none;
+}
+
+/* ===== 气泡基础样式（位置在宠物头顶）===== */
+.dudu-bubble {
+  position: absolute;
+  left: 50%;
+  bottom: 220px;
+  transform: translateX(-50%);
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 16px;
+  padding: 10px 14px;
+  max-width: 320px;
+  min-width: 80px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: #333;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.18);
+  backdrop-filter: blur(10px);
+  word-break: break-word;
+  text-align: center;
+  z-index: 10;
+}
+
+.dudu-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-top: 8px solid rgba(255, 255, 255, 0.95);
+}
+
+/* ===== 输入框样式 ===== */
+.dudu-input {
+  position: absolute;
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 8px 16px;
+  font-size: 14px;
+  border: 2px solid #e0e0e0;
+  outline: none;
+  width: 240px;
+  transition: border-color 0.2s;
+  backdrop-filter: blur(10px);
+}
+
+.dudu-input:focus {
+  border-color: #7c6ff7;
+}
+
+/* ===== 动画 Keyframes ===== */
+@keyframes dudu-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+@keyframes dudu-fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes dudu-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-4px); }
+  40% { transform: translateX(4px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(3px); }
+}
+
+@keyframes dudu-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+}
+
+@keyframes dudu-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ===== 宠物状态动画 class（CSS 动画交给 SVG 组件本身）===== */
+.dudu-pet--sleepy { opacity: 0.85; transition: opacity 0.5s; }
+
+/* 气泡出现动画 */
+.dudu-bubble--enter {
+  animation: dudu-fadeIn 0.3s ease forwards;
+}
+
+/* 气泡淡出动画 */
+@keyframes dudu-fadeOut {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-8px); }
+}
+
+.dudu-bubble--exit {
+  animation: dudu-fadeOut 0.5s ease forwards;
+}
+
+/* ===== 流式光标闪烁 ===== */
+@keyframes dudu-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.dudu-cursor {
+  display: inline-block;
+  animation: dudu-blink 0.8s step-end infinite;
+  color: #7c6ff7;
+  font-weight: bold;
+  margin-left: 1px;
+}
+
+/* ===== Command Palette 样式 ===== */
+.dudu-palette-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding-top: 20%;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.dudu-palette {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-radius: 16px;
+  padding: 8px;
+  width: 320px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.18);
+  animation: dudu-fadeIn 0.2s ease;
+}
+
+.dudu-palette-input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px 16px;
+  font-size: 15px;
+  border: none;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.6);
+  outline: none;
+  color: #333;
+}
+
+.dudu-palette-input::placeholder {
+  color: #999;
+}
+
+.dudu-palette-history {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+}
+
+.dudu-palette-history-item {
+  padding: 8px 16px;
+  font-size: 13px;
+  color: #666;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.dudu-palette-history-item:hover {
+  background: rgba(124, 111, 247, 0.1);
+  color: #333;
+}
+
+/* ===== 孵化覆盖层 ===== */
+.dudu-hatch-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, #1a1a2e 0%, #0d0d1a 100%);
+  z-index: 2000;
+}
+
+.dudu-hatch-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.dudu-hatch-stage {
+  width: 240px;
+  height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.dudu-egg {
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.4));
+  transform-origin: 100px 200px;
+}
+
+.dudu-egg--shaking {
+  animation: dudu-egg-shake 0.4s ease-in-out infinite;
+}
+
+.dudu-egg--cracking {
+  animation: dudu-egg-crack 0.18s ease-in-out infinite;
+}
+
+@keyframes dudu-egg-shake {
+  0%, 100% { transform: rotate(0); }
+  25%      { transform: rotate(-6deg); }
+  75%      { transform: rotate(6deg); }
+}
+
+@keyframes dudu-egg-crack {
+  0%, 100% { transform: translate(0, 0); }
+  20%      { transform: translate(-2px, -1px); }
+  60%      { transform: translate(2px, 1px); }
+}
+
+.dudu-egg-cracks {
+  animation: dudu-cracks-grow 0.6s ease-out forwards;
+  transform-origin: center;
+}
+
+@keyframes dudu-cracks-grow {
+  from { opacity: 0; transform: scale(0.6); }
+  to   { opacity: 1; transform: scale(1); }
+}
+
+.dudu-reveal {
+  animation: dudu-reveal-pop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+@keyframes dudu-reveal-pop {
+  0%   { opacity: 0; transform: scale(0.2); }
+  60%  { opacity: 1; transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+.dudu-hatch-naming {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  animation: dudu-fadeIn 0.5s ease;
+}
+
+.dudu-hatch-prompt {
+  color: #e0e0e0;
+  font-size: 16px;
+  margin: 0;
+}
+
+.dudu-hatch-input {
+  padding: 10px 16px;
+  font-size: 15px;
+  border: 2px solid #7c6ff7;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  outline: none;
+  text-align: center;
+  width: 200px;
+}
+
+.dudu-hatch-input::placeholder {
+  color: #888;
+}
+
+.dudu-hatch-btn {
+  padding: 8px 24px;
+  font-size: 14px;
+  border: none;
+  border-radius: 10px;
+  background: #7c6ff7;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.dudu-hatch-btn:hover {
+  background: #6a5ce0;
+}
+
+.dudu-hatch-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.dudu-hatch-greeting {
+  color: #f5d442;
+  font-size: 18px;
+  text-align: center;
+}
+
+/* ===== App 容器 ===== */
+.dudu-app {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  background: transparent;
+}
